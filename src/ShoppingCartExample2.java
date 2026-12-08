@@ -2,8 +2,7 @@
 import components.map.Map;
 
 /**
- * Demonstrates checking items and managing quantities in the ShoppingCart
- * component.
+ * Example of usefulness 2.
  */
 public final class ShoppingCartExample2 {
 
