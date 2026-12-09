@@ -76,18 +76,26 @@ a few sentences per question would be ideal.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+I feel that the Portfolio Project really gave me a deeper understanding of
+object-oriented programming. Before doing the project, I struggled to understand
+what things such as implements, extends, and override meant but after working
+with it and creating my own, I feel much more confident with them.
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+I struggled learning hash codes, so when I had to implement hashCode(), I initially
+had trouble. To overcome this, I looked at the project where we did hashing to
+see how similar methods were implementing.
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+I enjoy software development more than all of my other classes. I think of it
+as learning a language which is engaging and fun to me. Other classes require
+you to memorize formulas while when writing code, you can use API's to help
+you out.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -95,25 +103,39 @@ a few sentences per question would be ideal.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+I think this project helped me with coming up with ideas and brainstorming. I
+initially had no clue what component I was going to create. Looking at the list,
+I narrowed it down to three and then I thought of what kind of methods those
+3 components could include to make it useful.
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+- Developed creative problem-solving skills through evaluating potential
+software designs
+- Generated and compared multiple project ideas to determine the most effective
+solution
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+I think that I am more interested with it. I applied to multiple places for an
+internship as a software engineering intern. I think that I would prefer to work
+in software development compared to electrical focused engineering.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
+So far I think I have gained more skills with programming and software compared
+to hardware things. These things include: writing code, test cases, and
+examing code. I feel much more comfortable working with this. I think that I
+could continue learning software development and possibly other programming
+languages as I only know Java and C++ currently. As for mentors, my family
+is always very supporting of me. I could contact them anytime just to talk or
+to get advice.
 
 ## Assignment Advice
 

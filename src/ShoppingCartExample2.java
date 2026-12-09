@@ -2,60 +2,73 @@
 import components.map.Map;
 
 /**
- * Demonstrates checking items and managing quantities in the ShoppingCart
- * component.
+ * Demonstrates the use of multiple shopping carts at a grocery store.
+ *
+ * @author Frank Antalocy
  */
 public final class ShoppingCartExample2 {
 
     /**
-     * Private constructor.
+     * Private constructor to prevent instantiation.
      */
     private ShoppingCartExample2() {
     }
 
     /**
-     * Main method demonstrating the shopping cart.
+     * Main method.
      *
      * @param args
      *            command-line arguments
      */
     public static void main(String[] args) {
 
-        ShoppingCart cart = new ShoppingCart1L();
+        ShoppingCart cart1 = new ShoppingCart1L();
+        ShoppingCart cart2 = new ShoppingCart1L();
 
-        // Add several items, including duplicates
-        cart.addItem("banana", 0.75);
-        cart.addItem("banana", 0.75);
-        cart.addItem("banana", 0.75);
-        cart.addItem("orange", 1.25);
-        cart.addItem("milk", 3.50);
+        // Add items to the first customer's cart
+        cart1.addItem("apple", 1.50);
+        cart1.addItem("apple", 1.50);
+        cart1.addItem("milk", 3.00);
 
-        // Check if certain items are in the cart
-        System.out.println("Contains banana: " + cart.hasItem("banana"));
-        System.out.println("Contains bread: " + cart.hasItem("bread"));
+        // Add items to the second customer's cart
+        cart2.addItem("bread", 2.50);
+        cart2.addItem("apple", 1.50);
+        cart2.addItem("eggs", 4.00);
 
-        // Check quantities of individual items
-        System.out.println("Banana quantity: " + cart.getQuantity("banana"));
-        System.out.println("Milk quantity: " + cart.getQuantity("milk"));
+        // Display both shopping carts
+        System.out.println("Customer 1: " + cart1);
+        System.out.println("Customer 2: " + cart2);
 
-        // Check the price of an individual item
-        System.out.println("Banana price: " + cart.getPrice("banana"));
+        // Compare the total prices
+        System.out.println("Customer 1 total: $" + cart1.totalPrice());
+        System.out.println("Customer 2 total: $" + cart2.totalPrice());
 
-        // Remove one banana
-        cart.removeItem("banana");
+        if (cart1.totalPrice() > cart2.totalPrice()) {
+            System.out.println("Customer 1 is spending more.");
+        } else if (cart1.totalPrice() < cart2.totalPrice()) {
+            System.out.println("Customer 2 is spending more.");
+        } else {
+            System.out.println("Both customers are spending the same.");
+        }
 
-        // Verify that only one occurrence was removed
-        System.out.println(
-                "Banana quantity after removal: " + cart.getQuantity("banana"));
+        // Check whether the carts are equal
+        System.out.println("Identical carts: " + cart1.equals(cart2));
 
-        // Remove an arbitrary item entry
-        Map.Pair<String, Item> removed = cart.removeAnyItem();
+        // Combine the carts for a single checkout
+        while (cart2.size() > 0) {
+            Map.Pair<String, ShoppingCart.Item> pair = cart2.removeAnyItem();
 
-        System.out.println("Removed item: " + removed.key());
-        System.out
-                .println("Removed quantity: " + removed.value().getQuantity());
+            int i = 0;
+            while (i < pair.value().getQuantity()) {
+                cart1.addItem(pair.key(), pair.value().getPrice());
+                i++;
+            }
+        }
 
-        // Check how many items remain
-        System.out.println("Remaining items: " + cart.size());
+        // Display the combined shopping cart
+        System.out.println("Combined cart: " + cart1);
+        System.out.println("Combined quantity: " + cart1.size());
+        System.out.println("Combined total: $" + cart1.totalPrice());
+        System.out.println("Customer 2 cart empty: " + cart2.isEmpty());
     }
 }
