@@ -1,8 +1,7 @@
-
 /**
  * Represents an item in a shopping cart with a price and quantity.
  */
-public class Item {
+public final class Item1L implements ShoppingCart.Item {
 
     /**
      * The price of the item.
@@ -22,7 +21,7 @@ public class Item {
      * @param quantity
      *            the quantity of the item
      */
-    public Item(double price, int quantity) {
+    public Item1L(double price, int quantity) {
         this.price = price;
         this.quantity = quantity;
     }
@@ -32,6 +31,7 @@ public class Item {
      *
      * @return the price of the item
      */
+    @Override
     public double getPrice() {
         return this.price;
     }
@@ -41,6 +41,7 @@ public class Item {
      *
      * @return the quantity of the item
      */
+    @Override
     public int getQuantity() {
         return this.quantity;
     }
@@ -51,6 +52,7 @@ public class Item {
      * @param quantity
      *            the new quantity
      */
+    @Override
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }

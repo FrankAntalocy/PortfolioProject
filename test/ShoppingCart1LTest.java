@@ -24,6 +24,105 @@ public class ShoppingCart1LTest {
     }
 
     /**
+     * Test equals when true.
+     */
+    @Test
+    public void testEqualsTrue() {
+        ShoppingCart cart1 = new ShoppingCart1L();
+        ShoppingCart cart2 = new ShoppingCart1L();
+
+        cart1.addItem("apple", 1.50);
+        cart2.addItem("apple", 1.50);
+
+        assertTrue(cart1.equals(cart2));
+    }
+
+    /**
+     * Test equals when false.
+     */
+    @Test
+    public void testEqualsFalse() {
+        ShoppingCart cart1 = new ShoppingCart1L();
+        ShoppingCart cart2 = new ShoppingCart1L();
+
+        cart1.addItem("apple", 1.50);
+        cart1.addItem("apple", 1.50);
+        cart2.addItem("apple", 1.50);
+
+        assertFalse(cart1.equals(cart2));
+    }
+
+    /**
+     * Test equals with different prices.
+     */
+    @Test
+    public void testEqualsDifferentPrice() {
+        ShoppingCart cart1 = new ShoppingCart1L();
+        ShoppingCart cart2 = new ShoppingCart1L();
+
+        cart1.addItem("apple", 1.50);
+        cart2.addItem("apple", 2.00);
+
+        assertFalse(cart1.equals(cart2));
+    }
+
+    /**
+     * Test equals with different items.
+     */
+    @Test
+    public void testEqualsDifferentItems() {
+        ShoppingCart cart1 = new ShoppingCart1L();
+        ShoppingCart cart2 = new ShoppingCart1L();
+
+        cart1.addItem("apple", 1.50);
+        cart2.addItem("banana", 1.50);
+
+        assertFalse(cart1.equals(cart2));
+    }
+
+    /**
+     * Test hashCode()
+     */
+    @Test
+    public void testHashCode() {
+        ShoppingCart cart1 = new ShoppingCart1L();
+        ShoppingCart cart2 = new ShoppingCart1L();
+
+        cart1.addItem("apple", 1.50);
+        cart1.addItem("banana", 2.00);
+
+        cart2.addItem("banana", 2.00);
+        cart2.addItem("apple", 1.50);
+
+        assertTrue(cart1.equals(cart2));
+        assertEquals(cart1.hashCode(), cart2.hashCode());
+    }
+
+    /**
+     * Test toString with empty cart.
+     */
+    @Test
+    public void testToStringEmpty() {
+        ShoppingCart cart = new ShoppingCart1L();
+
+        assertEquals("[]", cart.toString());
+    }
+
+    /**
+     * Test toString with duplicate items.
+     */
+    @Test
+    public void testToStringDuplicateItems() {
+        ShoppingCart cart = new ShoppingCart1L();
+
+        cart.addItem("apple", 1.50);
+        cart.addItem("apple", 1.50);
+
+        assertEquals("[apple: $1.5, Quantity: 2]", cart.toString());
+        assertEquals(2, cart.size());
+    }
+
+    /**
      * Tests adding one item.
      */
     @Test
@@ -83,6 +182,27 @@ public class ShoppingCart1LTest {
     }
 
     /**
+     * Test removing all the occurences in a shopping cart.
+     */
+    @Test
+    public void testRemoveAllOccurrences() {
+        ShoppingCart cart = new ShoppingCart1L();
+
+        cart.addItem("apple", 1.50);
+        cart.addItem("apple", 1.50);
+
+        cart.removeItem("apple");
+
+        assertTrue(cart.hasItem("apple"));
+        assertEquals(1, cart.getQuantity("apple"));
+
+        cart.removeItem("apple");
+
+        assertFalse(cart.hasItem("apple"));
+        assertTrue(cart.isEmpty());
+    }
+
+    /**
      * Tests size with different items and quantities.
      */
     @Test
@@ -131,7 +251,7 @@ public class ShoppingCart1LTest {
         cart.addItem("apple", 1.50);
         cart.addItem("apple", 1.50);
 
-        Map.Pair<String, Item> removed = cart.removeAnyItem();
+        Map.Pair<String, ShoppingCart.Item> removed = cart.removeAnyItem();
 
         assertEquals("apple", removed.key());
         assertEquals(2, removed.value().getQuantity());
@@ -200,6 +320,23 @@ public class ShoppingCart1LTest {
     }
 
     /**
+     * Test that totalPrice restores the contents of the shopping cart.
+     */
+    @Test
+    public void testTotalPriceRestores() {
+        ShoppingCart cart = new ShoppingCart1L();
+
+        cart.addItem("apple", 1.50);
+        cart.addItem("apple", 1.50);
+        cart.addItem("banana", 2.00);
+
+        assertEquals(5.00, cart.totalPrice(), 0.001);
+        assertEquals(3, cart.size());
+        assertEquals(2, cart.getQuantity("apple"));
+        assertEquals(1, cart.getQuantity("banana"));
+    }
+
+    /**
      * Tests finding the smallest price.
      */
     @Test
@@ -242,6 +379,22 @@ public class ShoppingCart1LTest {
 
         assertEquals(0, newCart.size());
         assertEquals(1, cart.size());
+    }
+
+    /**
+     * Test newInstance with a non empty cart.
+     */
+    @Test
+    public void testNewInstanceNonEmpty() {
+        ShoppingCart cart = new ShoppingCart1L();
+
+        cart.addItem("apple", 1.50);
+
+        ShoppingCart newCart = cart.newInstance();
+
+        assertTrue(newCart.isEmpty());
+        assertEquals(1, cart.size());
+        assertFalse(cart == newCart);
     }
 
     /**

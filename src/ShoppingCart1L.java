@@ -29,6 +29,27 @@ public class ShoppingCart1L extends ShoppingCartSecondary {
     }
 
     /**
+     * Transfers the contents of source to this shopping cart.
+     *
+     * @param source
+     *            the shopping cart to transfer from
+     * @replaces this
+     * @clears source
+     * @requires source is not this and source has the same dynamic type as this
+     * @ensures this = #source
+     */
+    @Override
+    public final void transferFrom(ShoppingCart source) {
+        assert source != null : "Violation of: source is not null";
+        assert source != this : "Violation of: source is not this";
+        assert source instanceof ShoppingCart1L : "Violation of: source is of dynamic type ShoppingCart1L";
+
+        ShoppingCart1L localSource = (ShoppingCart1L) source;
+        this.items = localSource.items;
+        localSource.items = new Map1L<String, Item>();
+    }
+
+    /**
      * Adds one occurrence of an item to this shopping cart.
      *
      * @param item
@@ -42,7 +63,7 @@ public class ShoppingCart1L extends ShoppingCartSecondary {
             Item current = this.items.value(item);
             current.setQuantity(current.getQuantity() + 1);
         } else {
-            this.items.add(item, new Item(price, 1));
+            this.items.add(item, new Item1L(price, 1));
         }
     }
 
@@ -114,26 +135,26 @@ public class ShoppingCart1L extends ShoppingCartSecondary {
     }
 
     /**
-     * Creates a new shopping cart of the same type.
+     * Clears all items from this shopping cart.
      *
-     * @return a new empty shopping cart
+     * @clears this
+     * @ensures this is empty
      */
     @Override
-    public ShoppingCart newInstance() {
-        return new ShoppingCart1L();
+    public final void clear() {
+        this.items = new Map1L<String, Item>();
     }
 
     /**
      * Transfers the contents of another shopping cart into this one.
-     *
-     * @param source
-     *            the shopping cart to transfer from
      */
     @Override
-    public void transferFrom(ShoppingCart source) {
-        ShoppingCart1L localSource = (ShoppingCart1L) source;
-
-        this.items = localSource.items;
-        localSource.items = new Map1L<String, Item>();
+    public final ShoppingCart newInstance() {
+        try {
+            return this.getClass().getConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(
+                    "Cannot construct object of type " + this.getClass());
+        }
     }
 }
